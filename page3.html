@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page3">
+    <div id="pop-ballons">
+        <p id="info">Pop all The Ballons.(Click to pop)</p>
+        <img src="ballon1.webp" alt="1" class="ballon ballon1">
+        <img src="ballon2.png" alt="2" class="ballon ballon2">
+        <img src="ballon3.webp" alt="3" class="ballon ballon3">
+        <img src="ballon4.webp" alt="4" class="ballon ballon4">
+        <img src="ballon5.webp" alt="5" class="ballon ballon5">
+        <img src="ballon6.png" alt="6" class="ballon ballon6">
+        <p id="message">Happy Birthday to one of the most special people in my life! I truly hope you stay happy, smiling, and shining throughout your life because you deserve all the love, joy, and happiness in the world. No matter where life takes you, I hope you always carry that same beautiful positivity and warmth within you. I wish you strength and courage to face every challenge that comes your way, and I hope you always come out even stronger and happier. May all your dreams come true, may you succeed in everything you do, and may you always be surrounded by luck and blessings. Please always stay safe, take care of yourself, and never lose the beautiful person you are. I’ll always be wishing the very best for you and hoping to see you happy, successful, and smiling through every phase of life. Happy Birthday once again! You deserve nothing but the absolute best, today and always! 🫶🏻🎂✨💫</p>
+        <img id="gift"  class="display" src="gift.webp">
+        <p id="click">Click on gift</p>
+        <audio loop src="dude_movie_the_metro_proposal_ost.mp3" id="bgmusic"></audio>
+    </div>
+<script>
+const ballons = document.querySelectorAll(".ballon");
+const message = document.querySelector("#message");
+const gift = document.querySelector("#gift");
+const music = document.querySelector("#bgmusic");
+message.style.display = "none";
+gift.classList.add("display");
+let count = 0;
+info = document.querySelector("#info");
+click = document.querySelector("#click");
+click.style.display = "none";
+
+ballons.forEach((ballon) => {
+
+    ballon.addEventListener("click", () => {
+
+        ballon.style.display = "none";
+
+        count++;
+
+        
+
+        if (count === 6) {
+            message.style.display = "block";
+            gift.classList.remove("display");
+            info.style.display = "none";
+            click.style.display = "block";
+            music.play();
+        }
+
+
+
+    });
+
+
+});
+
+gift.addEventListener("click",()=>{
+    music.pause();
+    window.location.href = 'page4.html';
+})
+</script>
+</body>
+</html>

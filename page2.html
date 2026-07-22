@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="wish">
+    <div id="cake">
+        <video src="wishes.mp4" id="video"></video>
+        <label id="song">Click down to Play Song🎵</label>
+        <button id="play">Play</button>
+        <audio src="the_mountain-happy-birthday-508020.mp3" id="song">
+        </audio>
+        <button id="next">Next</button>
+        <h1 id="happy">Happy</h1>
+        <h1 id="birthday">Birthday</h1>
+       <img src="mballons.webp
+       " alt="ballon" id="name">
+    </div>
+    <script>
+    const play = document.querySelector("#play");
+    const video = document.querySelector("video");
+    const  happy = document.querySelector("#happy");
+    const  birthday = document.querySelector("#birthday");
+    const next = document.querySelector("#next");
+    let val = true;
+    const  name = document.querySelector("#name");
+    play.addEventListener("click",()=>{
+        happy.classList.add("move-Up")
+        birthday.classList.add("move-Up");
+        name.classList.add("move-Up")
+    video.style.display = "block";
+    video.volume = 0.35;
+    next.style.visibility = "visible";
+        if(val == true){
+            
+            play.textContent = "Stop";
+            val = false;
+            video.play();
+        }
+        else{
+            
+            play.textContent = "Play";
+            val = true;
+            video.pause();
+        } 
+    });
+    next.addEventListener("click",()=>{
+        video.pause();
+        window.location.href = "page3.html";
+    })
+
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="index">
+    <div id="container">
+        <div id="main">
+            <h1>Welcome!</h1>
+            <label id="label">Enter Password:</label>
+            <input type="password" id="pass">
+            <button id="submit">
+                <a>Submit</a></button>
+            <p class="hidden">(Hint: Your DOB)</p>
+
+
+        </div>
+    </div>
+    <script>
+const input = document.querySelector("input");
+const para = document.querySelector("p");
+const btn = document.querySelector("button");
+
+btn.addEventListener("click", () => {
+
+    if (input.value === "22/07/2008") {
+
+        window.location.href = "page2.html";
+
+    } else {
+
+        para.classList.remove("hidden");
+        input.value = "";
+
+    }
+
+});
+    </script>
+</body>
+</html>
